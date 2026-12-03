@@ -362,6 +362,21 @@ window#waybar {
   transition: border-color 0.25s ease-out;
 }
 
+/* Custom modules in Waybar 0.16 keep their ID on the label, but receive
+ * hover state on its surrounding box. Support both widget layouts. */
+box:hover > #custom-power,
+box:hover > #custom-screenshot,
+box:hover > #custom-weather,
+box:hover > #custom-bluetooth,
+box:hover > #custom-wifi,
+box:hover > #custom-now-playing,
+box:hover > #custom-media-previous,
+box:hover > #custom-media-toggle,
+box:hover > #custom-media-next,
+box:hover > #custom-quickmenu,
+box:hover > #custom-clipboard,
+box:hover > #custom-arch,
+box:hover > #custom-tailscale,
 #workspaces button:hover,
 #custom-power:hover,
 #custom-screenshot:hover,
@@ -394,6 +409,8 @@ window#waybar {
 }
 
 /* Highlight launchers while their Rofi menus are open. */
+box:hover > #custom-arch.active,
+box:hover > #custom-quickmenu.active,
 #custom-arch.active,
 #custom-arch.active:hover,
 #custom-quickmenu.active,
@@ -509,3 +526,58 @@ window#waybar {
 /* The gauges already contribute 3px margins inside the group. */
 #hardware-stats { padding: 0 1px; }
 
+
+/* Spotify hover player, after the screenshot control. */
+#spotify-button {
+  font-family: "JetBrainsMono Nerd Font Propo";
+  font-size: 17px;
+  color: #1db954;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 0;
+  margin: 0;
+  min-width: 28px;
+  min-height: 28px;
+  box-shadow: none;
+  text-shadow: none;
+}
+#spotify-button:hover { border-color: #888; }
+#spotify-popup {
+  background: #121212;
+  color: #fff;
+  border: 1px solid #424242;
+  border-radius: 14px;
+}
+#spotify-card { padding: 16px; }
+#spotify-title { font-weight: bold; font-size: 15px; }
+#spotify-artist { color: #b3b3b3; font-size: 12px; }
+#spotify-popup button {
+  background: #252525;
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  min-height: 34px;
+  padding: 0 10px;
+  box-shadow: none;
+  text-shadow: none;
+}
+#spotify-popup button:hover { background: #333; border-color: #1db954; }
+#spotify-popup button:disabled { color: #666; }
+
+/* Compact track controls around the clickable album cover. */
+#spotify-bar-controls button {
+  background: transparent;
+  color: #ddd;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 0;
+  margin: 0;
+  min-width: 18px;
+  min-height: 28px;
+  box-shadow: none;
+  text-shadow: none;
+}
+#spotify-bar-controls #spotify-button { min-width: 28px; }
+#spotify-bar-controls button:hover { border-color: #888; }
+#spotify-bar-controls button:disabled { color: #666; }

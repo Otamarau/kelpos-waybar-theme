@@ -3,3 +3,5 @@ __pycache__/
 backups/
 *.backup*
 *.before-*
+spotify/*.so
+spotify/*.so.new

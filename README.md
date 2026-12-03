@@ -8,6 +8,7 @@ This `laptop` branch contains the laptop configuration. The desktop version rema
 - Consistent button spacing, border hover highlights and batched tooltip updates.
 - Tailscale tooltip with live total physical-interface upload/download speeds. Right-click opens Wi-Fi controls.
 - Battery, brightness, volume, weather, calendar, workspaces and screenshot/clipboard controls.
+- Spotify album-cover button with previous/next controls, a hover player and popup-only Cava visualizer; hides when Spotify exits.
 - Rofi Wi-Fi, Bluetooth, package search/install and power tabs. Advanced Bluetooth controls use Overskride or Blueman.
 - Rofi window-icon aliases and optional compositor-side outside-click dismissal.
 
@@ -23,7 +24,8 @@ mkdir -p "$backup" ~/.config/waybar ~/.config/rofi ~/.local/bin
 cp -a ~/.config/waybar "$backup/waybar"
 cp -a ~/.config/rofi "$backup/rofi"
 cp config.jsonc style.css usage-wheels.css ~/.config/waybar/
-cp -a scripts icons ~/.config/waybar/
+cp -a scripts icons spotify ~/.config/waybar/
+bash ~/.config/waybar/spotify/build.sh
 cp -a rofi/. ~/.config/rofi/
 install -m 755 bin/rofi-clipboard bin/rofi-toggle.sh bin/rofi-recent bin/rofi-record-launch ~/.local/bin/
 bash ~/.config/waybar/scripts/install-window-icons.sh
@@ -32,6 +34,8 @@ pkill -USR2 -x waybar || true
 
 Launch `waybar` if it is not already running. This branch uses `config.jsonc` directly, without the desktop responsive-layout launcher. Rofi changes apply when reopening a menu.
 
+The Spotify module is built locally from source. Run the build command after copying the files into `~/.config/waybar/`; it updates that installed config with an absolute, content-hashed module path so Waybar reloads pick up new builds. Compiled libraries are excluded from Git.
+
 The app launcher uses the desktop branch's recent-app behaviour: an empty search shows recently launched apps first; typing fuzzy-matches app names and ranks results by match quality. Both the launcher shortcut and Waybar app button use `~/.local/bin/rofi-recent`. Launches through this wrapper are recorded in `$XDG_STATE_HOME/rofi/recent-apps.json` (default `~/.local/state/rofi/recent-apps.json`); existing Rofi history supplies the initial order. Launches outside the wrapper are not tracked. This requires Rofi 2.0 and Python GIO introspection, with `drun.DBusActivatable` disabled so launches pass through the recorder.
 
 For Hyprland's Lua configuration, load `integrations/rofi-outside-click.lua` once using `dofile` with its installed absolute path, or copy its block into `hyprland.lua`, then run `hyprctl reload`. It closes mapped Rofi layers only for outside left-clicks and passes the click through. The Rofi `click-to-exit` flag alone does not supply this compositor behaviour on the source Wayland setup.
@@ -39,6 +43,8 @@ For Hyprland's Lua configuration, load `integrations/rofi-outside-click.lua` onc
 ## Dependencies and laptop settings
 
 Use Arch's system Python (`/usr/bin/python3`), PyGObject and libnm introspection. Install Waybar, Rofi, NetworkManager/nmcli, bluetoothctl, notify-send, JetBrainsMono Nerd Font (including Propo), Font Awesome and Adwaita icons. Package browsing uses pacman, yay and Kitty; installs remain interactive in the terminal.
+
+Spotify controls require a Waybar build with CFFI ABI v2 support, Spotify, Playerctl, Cava and Python 3. Building the module requires a C compiler, pkg-config, GTK 3, gtk-layer-shell and json-glib development files (Arch packages: `gcc pkgconf gtk3 gtk-layer-shell json-glib`). The visualizer reads system audio through PulseAudio/PipeWire-Pulse while the popup is open.
 
 Other actions use Mission Center, brightnessctl, pavucontrol/pactl, Tailscale, GNOME Calendar/Weather/Power Statistics, grim, slurp, wl-clipboard, cliphist and ImageMagick. Advanced networking uses nm-connection-editor and networkmanager_dmenu. Rofi's calculator needs its calc plugin. Review actions for applications you use.
 
