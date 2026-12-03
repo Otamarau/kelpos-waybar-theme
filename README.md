@@ -4,7 +4,7 @@ This `laptop` branch contains the laptop configuration. The desktop version rema
 
 ## Features
 
-- CPU, RAM and swap usage wheels, a font-based CPU icon and coloured CPU temperature.
+- CPU, RAM and swap usage wheels with precisely centered SVG symbols and coloured CPU temperature.
 - Consistent button spacing, border hover highlights and batched tooltip updates.
 - Tailscale tooltip with live total physical-interface upload/download speeds. Right-click opens Wi-Fi controls.
 - Battery, brightness, volume, weather, calendar, workspaces and screenshot/clipboard controls.
@@ -51,6 +51,8 @@ Other actions use Mission Center, brightnessctl, pavucontrol/pactl, Tailscale, G
 Brightness is configured for `intel_backlight`. CPU sensors support coretemp, k10temp and zenpower. GPU wheels are not in the laptop layout. Weather falls back to Brisbane. Network rates count active physical interfaces and avoid double-counting the Tailscale tunnel.
 
 The power menus expect the companion `kelpos-hyprlock-theme` **laptop** branch at `~/.config/hypr/`, including `lock-with-cava.py`. Logout uses this setup's Hyprland Lua dispatcher.
+
+The CPU, RAM and swap symbols are vector outlines centered within the same 32px canvas as the rings, independent of font spacing. Their SVGs and layered CSS are checked in. To regenerate them after intentionally changing a symbol, run `/usr/bin/python3 scripts/generate-usage-wheel-icons.py` with Python Cairo, PyGObject, Pango and JetBrainsMono Nerd Font Propo installed.
 
 ## Checks and updates
 

@@ -272,7 +272,7 @@
     ]
   },
   "custom/cpu-wheel": {
-  "align": 0.525,
+  "align": 0.5,
   "exec": "/usr/bin/python3 ~/.config/waybar/scripts/tooltip-cadence.py -- sh -c '/usr/bin/python3 ~/.config/waybar/scripts/usage-wheel.py cpu'",
   "return-type": "json",
   "restart-interval": 3,
