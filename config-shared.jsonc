@@ -140,7 +140,7 @@
   },
 
   "cffi/album-art": {
-    "module_path": "/home/otamarau/.config/waybar/cffi/album-art.so",
+    "module_path": "/home/otamarau/.config/waybar/cffi/album-art-8754bac433ab5818.so",
     "on-click": "python3 ~/.config/waybar/scripts/now-playing.py play-pause"
   },
 
@@ -150,7 +150,7 @@
     "exec-on-event": false,
     "return-type": "json",
     "max-length": 22,
-    "tooltip": true,
+    "tooltip": false,
     "on-click": "python3 ~/.config/waybar/scripts/now-playing.py play-pause",
     "on-click-right": "python3 ~/.config/waybar/scripts/now-playing.py next",
     "on-click-middle": "python3 ~/.config/waybar/scripts/now-playing.py previous"

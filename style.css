@@ -367,6 +367,22 @@ window#waybar {
   transition: border-color 0.25s ease-out;
 }
 
+/* Custom modules in Waybar 0.16 keep their ID on the label, but receive
+ * hover state on its surrounding box. Support both widget layouts. */
+box:hover > #custom-power,
+box:hover > #custom-screenshot,
+box:hover > #custom-weather,
+box:hover > #custom-bluetooth,
+box:hover > #custom-wifi,
+box:hover > #custom-now-playing,
+box:hover > #custom-media-previous,
+box:hover > #custom-media-toggle,
+box:hover > #custom-media-next,
+box:hover > #custom-quickmenu,
+box:hover > #custom-clipboard,
+box:hover > #custom-arch,
+box:hover > #custom-tailscale,
+box:hover > #custom-network,
 #workspaces button:hover,
 #custom-power:hover,
 #custom-screenshot:hover,
@@ -397,6 +413,8 @@ window#waybar {
 }
 
 /* Highlight launchers while their Rofi menus are open. */
+box:hover > #custom-arch.active,
+box:hover > #custom-quickmenu.active,
 #custom-arch.active,
 #custom-arch.active:hover,
 #custom-quickmenu.active,
@@ -460,3 +478,33 @@ window#waybar {
 #custom-network { color: #fff; }
 #custom-network.idle,
 #custom-network.disconnected { color: #777; }
+
+/* Larger preview for the existing album thumbnail only. */
+#album-popup {
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  border: 1px solid #424242;
+  border-radius: 14px;
+}
+#album-card { padding: 16px; }
+#album-title { font-weight: bold; font-size: 15px; }
+#album-artist { color: #b3b3b3; font-size: 12px; }
+#album-popup button {
+  background: #252525;
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  min-height: 34px;
+  padding: 0 10px;
+  box-shadow: none;
+  text-shadow: none;
+}
+#album-popup button:hover { background: #fff; color: #000; border-color: #fff; }
+#album-popup button:disabled { color: #666; }
+/* Change the button and its icon together, without inherited GTK fades. */
+#album-popup button,
+#album-popup button * {
+  transition: none;
+  animation: none;
+}
+#album-popup button label { color: inherit; }

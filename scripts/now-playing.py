@@ -132,6 +132,7 @@ def stream():
     started = time.monotonic()
     next_poll = 0
     metadata, status = {}, ""
+    previous_details = None
     while True:
         now = time.monotonic()
         if now >= next_poll:
@@ -147,6 +148,15 @@ def stream():
             except GLib.Error:
                 metadata, status = {}, ""
                 previous_key = None
+            # The native preview shares this stream's player selection and metadata.
+            # Waybar 0.16 no longer exposes custom tooltip text as a GTK property.
+            details = display(metadata, status)['tooltip']
+            if details != previous_details:
+                CACHE.mkdir(parents=True, exist_ok=True)
+                temporary = CACHE / f'details.{os.getpid()}.tmp'
+                temporary.write_text(details)
+                temporary.replace(CACHE / 'details.txt')
+                previous_details = details
             next_poll = time.monotonic() + 1
         print(json.dumps(display(metadata, status, time.monotonic() - started)), flush=True)
         time.sleep(SCROLL_STEP_SECONDS)

@@ -11,6 +11,8 @@ Personal Waybar and Rofi configuration for Arch Linux and Hyprland, with compact
 - Colour-coded CPU/GPU temperatures.
 - Fixed-width download/upload readings that dim when idle.
 - Scrolling MPRIS media titles, album art, playback controls and Cava visualizers.
+- Hover the album cover or track title for the same translucent black artwork card, with track details and the bar’s playback icons. The bar keeps its original thumbnail, scrolling title and Cava visualizers.
+- Popup buttons use a hand cursor and turn white with black icons immediately on hover, with no green border or fading.
 - Rofi app launcher, window switcher, clipboard history with image previews, calculator and screenshot tools.
 - Tabbed Rofi Quick Menu with a Wi-Fi picker, Ethernet status, Bluetooth controls, repository/AUR package browser and power actions.
 - Weather, screenshots, Tailscale status, workspaces and a calendar clock.
@@ -24,8 +26,11 @@ This is a working desktop configuration, not a universal installer. Back up your
 Run:
 
 ```sh
+bash ~/.config/waybar/scripts/build-album-tooltip.sh
 python3 ~/.config/waybar/scripts/responsive-waybar.py
 ```
+
+The album preview requires GTK 3 and gtk-layer-shell development files, a C compiler and pkg-config. Rebuild after editing `cffi/album-art.c`; the build writes a versioned library path into `config-shared.jsonc` so Waybar can load the update on reload. The popup uses the same active MPRIS player as the existing music bar.
 
 ### Install the included Rofi setup
 

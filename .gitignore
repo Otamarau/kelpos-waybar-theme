@@ -23,3 +23,4 @@ responsive-waybar.log
 
 # Locally built Waybar widget
 cffi/*.so
+cffi/*.so.new
