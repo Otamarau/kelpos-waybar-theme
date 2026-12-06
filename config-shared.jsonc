@@ -104,10 +104,12 @@
   },
 
   "pulseaudio": {
-    "min-length": 7,
-    "max-length": 7,
+    "min-length": 6,
+    "max-length": 6,
     "align": 0.5,
-    "format": "󰕾  {volume}%",
+    "format": "{icon} {volume}%",
+    "format-muted": "󰖁 {volume}%",
+    "format-icons": ["󰕿", "󰖀", "󰕾"],
     "scroll-step": 2,
     "on-click": "pavucontrol",
     "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
@@ -122,7 +124,12 @@
 
   "group/now-playing": {
     "orientation": "horizontal",
-    "modules": ["custom/visualizer-left", "cffi/album-art", "custom/now-playing", "custom/media-previous", "custom/media-toggle", "custom/media-next", "custom/visualizer-right"]
+    "modules": ["custom/visualizer-left", "custom/media-previous", "group/track-info", "custom/media-next", "custom/visualizer-right"]
+  },
+
+  "group/track-info": {
+    "orientation": "horizontal",
+    "modules": ["cffi/album-art", "custom/now-playing"]
   },
 
   "custom/visualizer-left": {
@@ -141,10 +148,12 @@
 
   "cffi/album-art": {
     "module_path": "/home/otamarau/.config/waybar/cffi/album-art-8754bac433ab5818.so",
+    "cursor": true,
     "on-click": "python3 ~/.config/waybar/scripts/now-playing.py play-pause"
   },
 
   "custom/now-playing": {
+    "cursor": true,
     "exec": "python3 ~/.config/waybar/scripts/tooltip-cadence.py -- sh -c 'python3 ~/.config/waybar/scripts/now-playing.py --stream'",
     "restart-interval": 3,
     "exec-on-event": false,
@@ -162,14 +171,6 @@
     "exec": "python3 ~/.config/waybar/scripts/tooltip-cadence.py --interval 1 -- sh -c 'python3 ~/.config/waybar/scripts/now-playing.py --control previous'",
     "return-type": "json",
     "on-click": "python3 ~/.config/waybar/scripts/now-playing.py previous"
-  },
-
-  "custom/media-toggle": {
-    "exec-on-event": false,
-    "restart-interval": 3,
-    "exec": "python3 ~/.config/waybar/scripts/tooltip-cadence.py --interval 1 -- sh -c 'python3 ~/.config/waybar/scripts/now-playing.py --control play-pause'",
-    "return-type": "json",
-    "on-click": "python3 ~/.config/waybar/scripts/now-playing.py play-pause"
   },
 
   "custom/media-next": {

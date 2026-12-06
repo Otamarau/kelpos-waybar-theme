@@ -114,7 +114,11 @@ window#waybar {
 }
 
 #image.album-art {
-  margin: 3px 0;
+  margin: 1px 0 1px 3px;
+}
+
+#track-info {
+  border-radius: 8px;
 }
 
 #custom-visualizer-left,
@@ -140,7 +144,7 @@ window#waybar {
 #custom-now-playing {
   padding: 2px 6px;
   margin-left: 6px;
-  border-radius: 8px;
+  border-radius: 0;
 }
 
 #custom-now-playing.paused {
@@ -148,13 +152,14 @@ window#waybar {
 }
 
 #custom-media-previous,
-#custom-media-toggle,
 #custom-media-next {
   min-width: 14px;
   padding: 2px 6px;
   margin-left: 2px;
   border-radius: 8px;
 }
+
+#custom-media-previous { margin-left: 0; margin-right: 2px; }
 
 #custom-quickmenu {
   color: #fff;
@@ -350,9 +355,8 @@ window#waybar {
 #custom-wifi,
 #custom-network,
 #pulseaudio,
-#custom-now-playing,
+#track-info,
 #custom-media-previous,
-#custom-media-toggle,
 #custom-media-next,
 #custom-quickmenu,
 #custom-clipboard,
@@ -375,9 +379,7 @@ box:hover > #custom-screenshot,
 box:hover > #custom-weather,
 box:hover > #custom-bluetooth,
 box:hover > #custom-wifi,
-box:hover > #custom-now-playing,
 box:hover > #custom-media-previous,
-box:hover > #custom-media-toggle,
 box:hover > #custom-media-next,
 box:hover > #custom-quickmenu,
 box:hover > #custom-clipboard,
@@ -392,9 +394,8 @@ box:hover > #custom-network,
 #custom-wifi:hover,
 #custom-network:hover,
 #pulseaudio:hover,
-#custom-now-playing:hover,
+#track-info:hover,
 #custom-media-previous:hover,
-#custom-media-toggle:hover,
 #custom-media-next:hover,
 #custom-quickmenu:hover,
 #custom-clipboard:hover,
