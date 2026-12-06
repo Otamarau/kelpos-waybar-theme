@@ -88,7 +88,7 @@ static void update(Spotify *s, const char *line) {
     gtk_label_set_text(GTK_LABEL(s->artist), json_object_get_string_member(o, "artist"));
     gboolean available = json_object_get_boolean_member(o, "available");
     gboolean playing = json_object_get_boolean_member(o, "playing");
-    gtk_button_set_label(GTK_BUTTON(s->toggle), playing ? "⏸" : "▶");
+    gtk_button_set_label(GTK_BUTTON(s->toggle), playing ? "" : "");
     gtk_widget_set_tooltip_text(s->toggle, playing ? "Pause" : "Play");
     gtk_widget_set_sensitive(s->bar_prev, available);
     gtk_widget_set_sensitive(s->bar_next, available);
@@ -238,12 +238,14 @@ void *wbcffi_init(const InitInfo *info, const ConfigEntry *entries, size_t count
     GtkWidget *bar_controls = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 2);
     gtk_widget_set_name(bar_controls, "spotify-bar-controls");
     gtk_container_add(GTK_CONTAINER(s->root), bar_controls);
-    s->bar_prev = action(bar_controls, "⏮", "Previous track", "playerctl --player=spotify previous");
+    s->bar_prev = action(bar_controls, "", "Previous track", "playerctl --player=spotify previous");
     gtk_box_pack_start(GTK_BOX(bar_controls), s->button, FALSE, FALSE, 0);
-    s->bar_next = action(bar_controls, "⏭", "Next track", "playerctl --player=spotify next");
+    s->bar_next = action(bar_controls, "", "Next track", "playerctl --player=spotify next");
     gtk_widget_set_sensitive(s->bar_prev, FALSE);
     gtk_widget_set_sensitive(s->bar_next, FALSE);
     s->popup = gtk_window_new(GTK_WINDOW_TOPLEVEL);
+    GdkVisual *visual = gdk_screen_get_rgba_visual(gtk_widget_get_screen(s->popup));
+    if (visual) gtk_widget_set_visual(s->popup, visual);
     gtk_widget_set_name(s->popup, "spotify-popup");
     gtk_window_set_decorated(GTK_WINDOW(s->popup), FALSE);
     gtk_window_set_resizable(GTK_WINDOW(s->popup), FALSE);
@@ -272,9 +274,9 @@ void *wbcffi_init(const InitInfo *info, const ConfigEntry *entries, size_t count
     }
     GtkWidget *controls = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
     gtk_box_pack_start(GTK_BOX(box), controls, FALSE, FALSE, 0);
-    s->prev = action(controls, "⏮", "Previous track", "playerctl --player=spotify previous");
-    s->toggle = action(controls, "▶", "Play / pause", "playerctl --player=spotify play-pause");
-    s->next = action(controls, "⏭", "Next track", "playerctl --player=spotify next");
+    s->prev = action(controls, "", "Previous track", "playerctl --player=spotify previous");
+    s->toggle = action(controls, "", "Play / pause", "playerctl --player=spotify play-pause");
+    s->next = action(controls, "", "Next track", "playerctl --player=spotify next");
     gtk_widget_set_sensitive(s->prev, FALSE);
     gtk_widget_set_sensitive(s->toggle, FALSE);
     gtk_widget_set_sensitive(s->next, FALSE);

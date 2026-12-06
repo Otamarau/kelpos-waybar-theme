@@ -549,7 +549,7 @@ window#waybar {
 }
 #spotify-button:hover { border-color: #888; }
 #spotify-popup {
-  background: #121212;
+  background: rgba(0, 0, 0, 0.8);
   color: #fff;
   border: 1px solid #424242;
   border-radius: 14px;
