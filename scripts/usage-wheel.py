@@ -7,7 +7,7 @@ from pathlib import Path
 import time
 
 
-# Keep a text fallback; CPU/RAM/swap use centered SVG icons while available.
+# CPU uses a font glyph centred by Waybar align and the proportional icon font.
 ICONS = {"cpu": "", "ram": "", "gpu": "󰢮", "vram": "󰘚", "swap": "󰁪"}
 
 
@@ -88,8 +88,6 @@ def main():
             percent, tooltip, previous = reading(args.metric, previous)
             level = max(0, min(100, round(percent)))
             result = {'text': ICONS[args.metric], 'tooltip': tooltip, 'class': ['usage-wheel', f'level-{level}'], 'percentage': level}
-            if args.metric in ('cpu', 'ram', 'swap'):
-                result['class'].append('svg-icon')
         except (OSError, ValueError, KeyError, StopIteration, ZeroDivisionError) as error:
             result = {'text': '?', 'tooltip': f'{args.metric.upper()}: unavailable ({error})', 'class': ['usage-wheel', 'unavailable']}
         print(json.dumps(result), flush=True)
