@@ -81,6 +81,32 @@ static gboolean hide_popup(gpointer data) {
   return G_SOURCE_REMOVE;
 }
 
+static void position_popup(AlbumArt *art) {
+  GtkWidget *bar = gtk_widget_get_toplevel(art->root);
+  GdkWindow *window = gtk_widget_get_window(bar);
+  if (!window) return;
+  GdkMonitor *monitor = gdk_display_get_monitor_at_window(gtk_widget_get_display(bar), window);
+  if (!monitor) return;
+  GtkWidget *anchor = art->hover;
+  for (GtkWidget *parent = gtk_widget_get_parent(art->root); parent && parent != bar;
+       parent = gtk_widget_get_parent(parent)) {
+    if (g_strcmp0(gtk_widget_get_name(parent), "track-info") == 0) {
+      anchor = parent;
+      break;
+    }
+  }
+  GdkRectangle geometry;
+  gdk_monitor_get_geometry(monitor, &geometry);
+  gint x = 0, y = 0, width = 0;
+  gtk_widget_translate_coordinates(anchor, bar, 0, 0, &x, &y);
+  gtk_widget_get_preferred_width(art->popup, NULL, &width);
+  gtk_layer_set_monitor(GTK_WINDOW(art->popup), monitor);
+  gtk_layer_set_margin(GTK_WINDOW(art->popup), GTK_LAYER_SHELL_EDGE_LEFT,
+      CLAMP(x + (gtk_widget_get_allocated_width(anchor) - width) / 2,
+            0, MAX(0, geometry.width - width)));
+  gtk_layer_set_margin(GTK_WINDOW(art->popup), GTK_LAYER_SHELL_EDGE_TOP, gtk_widget_get_allocated_height(bar));
+}
+
 static gboolean enter_popup(GtkWidget *widget, GdkEventCrossing *event, gpointer data) {
   (void)event;
   AlbumArt *art = data;
@@ -89,20 +115,10 @@ static gboolean enter_popup(GtkWidget *widget, GdkEventCrossing *event, gpointer
   else art->over_popup = TRUE;
   if (art->hide_timer) { g_source_remove(art->hide_timer); art->hide_timer = 0; }
   if (gtk_widget_get_visible(art->popup)) return FALSE;
-  GtkWidget *bar = gtk_widget_get_toplevel(art->root);
-  GdkWindow *window = gtk_widget_get_window(bar);
-  if (!window) return FALSE;
-  GdkMonitor *monitor = gdk_display_get_monitor_at_window(gtk_widget_get_display(bar), window);
-  if (!monitor) return FALSE;
-  GdkRectangle geometry;
-  gdk_monitor_get_geometry(monitor, &geometry);
-  gint x = 0, y = 0;
-  gtk_widget_translate_coordinates(art->hover, bar, 0, 0, &x, &y);
-  gtk_layer_set_monitor(GTK_WINDOW(art->popup), monitor);
-  gtk_layer_set_margin(GTK_WINDOW(art->popup), GTK_LAYER_SHELL_EDGE_LEFT,
-      CLAMP(x + gtk_widget_get_allocated_width(art->hover) / 2 - 148, 0, MAX(0, geometry.width - 300)));
-  gtk_layer_set_margin(GTK_WINDOW(art->popup), GTK_LAYER_SHELL_EDGE_TOP, gtk_widget_get_allocated_height(bar));
   update_popup(art);
+  /* Measure the visible contents before mapping the window. */
+  gtk_widget_show_all(gtk_bin_get_child(GTK_BIN(art->popup)));
+  position_popup(art);
   gtk_widget_show_all(art->popup);
   return FALSE;
 }
@@ -114,7 +130,7 @@ static gboolean leave_popup(GtkWidget *widget, GdkEventCrossing *event, gpointer
   else if (widget == art->title_hover) art->over_title = FALSE;
   else art->over_popup = FALSE;
   if (art->hide_timer) g_source_remove(art->hide_timer);
-  art->hide_timer = g_timeout_add(450, hide_popup, art);
+  art->hide_timer = g_timeout_add(100, hide_popup, art);
   return FALSE;
 }
 
@@ -216,7 +232,10 @@ static gboolean refresh(gpointer data) {
     gtk_widget_set_has_tooltip(art->title, FALSE);
     gtk_widget_set_has_tooltip(art->title_hover, FALSE);
   }
-  if (gtk_widget_get_visible(art->popup)) update_popup(art);
+  if (gtk_widget_get_visible(art->popup)) {
+    update_popup(art);
+    position_popup(art);
+  }
   GStatBuf info;
   if (g_stat(art->path, &info) != 0) {
     gtk_image_clear(GTK_IMAGE(art->image));

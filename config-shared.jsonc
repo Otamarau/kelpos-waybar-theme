@@ -116,7 +116,7 @@
     "on-click-middle": "pavucontrol"
   },
 
-  // Hardware readings share one hover border and Mission Center action.
+  // Hardware readings have individual hover borders and open Mission Center.
   "group/hardware-stats": {
     "orientation": "horizontal",
     "modules": ["custom/cpu-wheel", "custom/temps", "custom/ram-wheel", "custom/swap", "custom/gpu", "custom/gpu-temp", "custom/gpu-memory"]
@@ -147,7 +147,7 @@
   },
 
   "cffi/album-art": {
-    "module_path": "/home/otamarau/.config/waybar/cffi/album-art-8754bac433ab5818.so",
+    "module_path": "/home/otamarau/.config/waybar/cffi/album-art-64ef0878dc7c5398.so",
     "cursor": true,
     "on-click": "python3 ~/.config/waybar/scripts/now-playing.py play-pause"
   },
@@ -243,7 +243,7 @@
   },
 
   "custom/arch": {
-    "format": "App Launcher",
+    "format": "󰣇 btw",
     "exec": "bash ~/.config/waybar/scripts/menu-active.sh arch --watch",
     "return-type": "json",
     "hide-empty-text": false,
