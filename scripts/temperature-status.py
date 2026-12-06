@@ -12,7 +12,7 @@ def read_temperature(path):
     return float(path.read_text()) / 1000
 
 
-def cpu_tooltip(primary, readings, warm, hot):
+def cpu_tooltip(primary, readings):
     label, value, _, _ = primary
     lines = [f'<b>CPU · {value:.1f}°C</b>', html.escape(label)]
     cores = []
@@ -35,7 +35,6 @@ def cpu_tooltip(primary, readings, warm, hot):
         lines.extend(['', '<b>Cores</b>',
                       '<span font_family="monospace" size="small">'
                       + html.escape('\n'.join(rows)) + '</span>'])
-    lines.extend(['', f'<small>Amber ≥ {warm:g}°C · Red ≥ {hot:g}°C</small>'])
     return '\n'.join(lines)
 
 
@@ -78,8 +77,7 @@ def status(component):
     state = 'hot' if value >= hot else 'warm' if value >= warm else 'cool'
     tooltip = [f'{component.upper()}: {value:.1f}°C ({label})']
     tooltip += [f'{name}: {temp:.1f}°C' for name, temp, _, _ in readings]
-    tooltip += [f'Amber ≥ {warm:g}°C · Red ≥ {hot:g}°C']
-    markup = cpu_tooltip(primary, readings, warm, hot) if component == 'cpu' else html.escape('\n'.join(tooltip))
+    markup = cpu_tooltip(primary, readings) if component == 'cpu' else html.escape('\n'.join(tooltip))
     return {'text': f'{int(value)}°', 'tooltip': markup, 'class': state}
 
 
