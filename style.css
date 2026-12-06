@@ -552,7 +552,7 @@ window#waybar {
   background: rgba(0, 0, 0, 0.8);
   color: #fff;
   border: 1px solid #424242;
-  border-radius: 14px;
+  border-radius: 0;
 }
 #spotify-card { padding: 16px; }
 #spotify-title { font-weight: bold; font-size: 15px; }
