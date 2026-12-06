@@ -40,6 +40,8 @@ The app launcher uses the desktop branch's recent-app behaviour: an empty search
 
 For Hyprland's Lua configuration, load `integrations/rofi-outside-click.lua` once using `dofile` with its installed absolute path, or copy its block into `hyprland.lua`, then run `hyprctl reload`. It closes mapped Rofi layers only for outside left-clicks and passes the click through. The Rofi `click-to-exit` flag alone does not supply this compositor behaviour on the source Wayland setup.
 
+The laptop's active window border uses muted grey-green `#303C33`. To apply it, copy `integrations/window-border.lua` to `~/.config/hypr/window-border.lua`, add `dofile(os.getenv("HOME") .. "/.config/hypr/window-border.lua")` after the main appearance settings in `hyprland.lua`, then run `hyprctl reload`. This changes only the active border colour; the current laptop setup uses a 2px border.
+
 ## Dependencies and laptop settings
 
 Use Arch's system Python (`/usr/bin/python3`), PyGObject and libnm introspection. Install Waybar, Rofi, NetworkManager/nmcli, bluetoothctl, notify-send, JetBrainsMono Nerd Font (including Propo), Font Awesome and Adwaita icons. Package browsing uses pacman, yay and Kitty; installs remain interactive in the terminal.
