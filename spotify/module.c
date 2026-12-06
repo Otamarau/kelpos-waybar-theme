@@ -218,10 +218,19 @@ static void clicked(GtkButton *button, gpointer data) {
     (void)button; (void)data;
     spawn("playerctl --player=spotify play-pause");
 }
+static void button_pointer(GtkWidget *button, gpointer data) {
+    (void)data;
+    GdkWindow *window = gtk_button_get_event_window(GTK_BUTTON(button));
+    if (!window) return;
+    GdkCursor *cursor = gdk_cursor_new_from_name(gdk_window_get_display(window), "pointer");
+    gdk_window_set_cursor(window, cursor);
+    g_clear_object(&cursor);
+}
 static GtkWidget *action(GtkWidget *box, const char *label, const char *tooltip, const char *command) {
     GtkWidget *button = gtk_button_new_with_label(label);
     gtk_widget_set_tooltip_text(button, tooltip);
     gtk_box_pack_start(GTK_BOX(box), button, TRUE, TRUE, 0);
+    g_signal_connect_after(button, "realize", G_CALLBACK(button_pointer), NULL);
     g_signal_connect(button, "clicked", G_CALLBACK(control), (gpointer)command);
     return button;
 }
@@ -233,6 +242,7 @@ void *wbcffi_init(const InitInfo *info, const ConfigEntry *entries, size_t count
     gtk_widget_set_no_show_all(s->root, TRUE);
     gtk_widget_hide(s->root);
     s->button = gtk_button_new();
+    g_signal_connect_after(s->button, "realize", G_CALLBACK(button_pointer), NULL);
     g_signal_connect_after(s->button, "draw", G_CALLBACK(draw_icon), s);
     gtk_widget_set_name(s->button, "spotify-button");
     GtkWidget *bar_controls = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 2);

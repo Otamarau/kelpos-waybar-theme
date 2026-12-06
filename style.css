@@ -567,8 +567,15 @@ window#waybar {
   box-shadow: none;
   text-shadow: none;
 }
-#spotify-popup button:hover { background: #333; border-color: #1db954; }
+#spotify-popup button:hover { background: #fff; color: #000; border-color: #fff; }
 #spotify-popup button:disabled { color: #666; }
+/* Change the button and its icon together, without inherited GTK fades. */
+#spotify-popup button,
+#spotify-popup button * {
+  transition: none;
+  animation: none;
+}
+#spotify-popup button label { color: inherit; }
 
 /* Compact track controls around the clickable album cover. */
 #spotify-bar-controls button {

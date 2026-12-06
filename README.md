@@ -9,6 +9,7 @@ This `laptop` branch contains the laptop configuration. The desktop version rema
 - Tailscale tooltip with live total physical-interface upload/download speeds. Right-click opens Wi-Fi controls.
 - Battery, brightness, volume, weather, calendar, workspaces and screenshot/clipboard controls.
 - Spotify album-cover button with previous/next controls, a hover player and popup-only Cava visualizer; hides when Spotify exits.
+- The player uses the desktop playback icons and a translucent black popup. Popup buttons turn white with black icons immediately on hover, with no green border or fading; clickable player controls use a hand cursor.
 - Rofi Wi-Fi, Bluetooth, package search/install and power tabs. Advanced Bluetooth controls use Overskride or Blueman.
 - Rofi window-icon aliases and optional compositor-side outside-click dismissal.
 
