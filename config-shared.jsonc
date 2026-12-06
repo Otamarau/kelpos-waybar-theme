@@ -243,13 +243,13 @@
   },
 
   "custom/arch": {
-    "format": "󰣇 btw",        // Arch logo/glyph from Nerd Fonts
+    "format": "App Launcher",
     "exec": "bash ~/.config/waybar/scripts/menu-active.sh arch --watch",
     "return-type": "json",
     "hide-empty-text": false,
     "restart-interval": 3,
     "exec-on-event": false,
-    "tooltip-format": "Arch App Launcher",
+    "tooltip-format": "App Launcher",
     "on-click": "~/.local/bin/rofi-recent"
   },
 
