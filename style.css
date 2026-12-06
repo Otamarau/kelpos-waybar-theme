@@ -245,9 +245,10 @@ window#waybar {
 #custom-tailscale {
   font-family: "JetBrainsMono Nerd Font";
   border-radius: 8px;
-  padding: 2px 26px 2px 4px;
+  min-width: 18px;
+  padding: 2px 8px;
   background-image: url("icons/tailscale-disconnected.svg");
-  background-size: 22px 22px;
+  background-size: 18px 18px;
   background-position: center;
   background-repeat: no-repeat;
 }
@@ -484,7 +485,7 @@ box:hover > #custom-quickmenu.active,
   background: rgba(0, 0, 0, 0.8);
   color: #fff;
   border: 1px solid #424242;
-  border-radius: 14px;
+  border-radius: 0;
 }
 #album-card { padding: 16px; }
 #album-title { font-weight: bold; font-size: 15px; }
