@@ -1,0 +1,29 @@
+@theme "~/.config/rofi/mytheme.rasi"
+
+window {
+    width: 900px;
+    location: center;
+    anchor: center;
+    y-offset: 0;
+}
+listview {
+    columns: 3;
+    lines: 3;
+    fixed-height: true;
+    spacing: 8px;
+    scrollbar: true;
+}
+element {
+    orientation: vertical;
+    padding: 8px;
+    spacing: 6px;
+}
+element-icon {
+    size: 230px;
+    horizontal-align: 0.5;
+}
+element-text {
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+}
+mode-switcher { enabled: false; }

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Wallpaper Picker
+Comment=Choose a wallpaper for one display or all displays
+Exec=/home/otamarau/.config/waybar/scripts/wallpaper-picker.py
+Icon=preferences-desktop-wallpaper
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=wallpaper;background;desktop;

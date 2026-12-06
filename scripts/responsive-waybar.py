@@ -90,7 +90,13 @@ def main():
         bars = []
     # An include-only fallback also handles startup before monitors are ready.
     write_config(config, bars or [{'include': str(ROOT / 'config-shared.jsonc')}])
-    process = subprocess.Popen(['waybar', '-c', str(config), '-s', str(ROOT / 'style.css')])
+    environment = os.environ.copy()
+    instant_tooltips = ROOT / 'cffi/instant-tooltips.so'
+    if instant_tooltips.is_file():
+        environment['LD_PRELOAD'] = ' '.join(filter(None, (
+            str(instant_tooltips), environment.get('LD_PRELOAD'))))
+    process = subprocess.Popen(['waybar', '-c', str(config), '-s', str(ROOT / 'style.css')],
+                               env=environment)
     stopping = False
 
     def stop(_signum, _frame):

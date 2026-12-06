@@ -17,8 +17,10 @@ Personal Waybar and Rofi configuration for Arch Linux and Hyprland, with compact
 - Rofi app launcher, window switcher, clipboard history with image previews, calculator and screenshot tools.
 - Tabbed Rofi Quick Menu with a Wi-Fi picker, Ethernet status, Bluetooth controls, repository/AUR package browser and power actions.
 - Weather, screenshots, Tailscale status, workspaces and a calendar clock.
+- Thumbnail wallpaper picker with a choice of one display or all displays, using Hyprpaper and saving selections for the next login.
 - Rounded white hover borders that fade out without changing module spacing.
 - Shared tooltip update timing to reduce GTK tooltip interruptions.
+- Calendar and standard Waybar tooltips open immediately on hover.
 
 ## Setup
 
@@ -28,10 +30,13 @@ Run:
 
 ```sh
 bash ~/.config/waybar/scripts/build-album-tooltip.sh
+bash ~/.config/waybar/scripts/build-instant-tooltips.sh
 python3 ~/.config/waybar/scripts/responsive-waybar.py
 ```
 
 The album preview requires GTK 3 and gtk-layer-shell development files, a C compiler and pkg-config. Rebuild after editing `cffi/album-art.c`; the build writes a versioned library path into `config-shared.jsonc` so Waybar can load the update on reload. The popup uses the same active MPRIS player as the existing music bar.
+
+The responsive launcher loads `cffi/instant-tooltips.so` to remove GTK 3's hardcoded hover wait. It only accelerates GTK's named tooltip popup timer in the Waybar executable; other timers and applications retain their normal behaviour. Rebuild with `scripts/build-instant-tooltips.sh` and restart the launcher after changes. Removing the library restores GTK's default delay.
 
 ### Install the included Rofi setup
 
@@ -96,6 +101,20 @@ Install the dependencies for the features you use, or remove those modules from 
 - The Quick Menu inherits the Rofi theme (`rofi/mytheme.rasi` in this repository). Its prompt font/padding override is contained in `scripts/quick-controls-rofi.sh`.
 - The power menu includes shutdown/reboot and a Hyprland Lua logout command. Review `scripts/quick-controls-power.sh` for your compositor before using it.
 - Tailscale's click action opens its local service address, `http://100.100.100.100`.
+
+## Wallpaper picker
+
+Run `~/.config/waybar/scripts/wallpaper-picker.py`, or use the installed **Wallpaper Picker** app launcher entry. This desktop binds it to **Super + W**:
+
+```lua
+hl.bind("SUPER + W", hl.dsp.exec_cmd("~/.config/waybar/scripts/wallpaper-picker.py"))
+```
+
+To install the app entry on another checkout, copy `applications/wallpaper-picker.desktop` to `~/.local/share/applications/` and adjust its `Exec` path if your home directory differs. Add the binding above to your Hyprland Lua config.
+
+Choose a display, then select a thumbnail. Escape cancels without changing the wallpaper. Add images to `~/Pictures/wallpapers`; the picker also reads `~/Pictures/Wallpapers`, `~/Pictures/Bing Wallpapers`, existing `wall*` / `thumb-*` images directly in Pictures, and currently active wallpapers. It uses the existing Rofi theme, with a larger thumbnail grid in `rofi/wallpaper-picker.rasi`.
+
+Requires Hyprpaper 0.8+, Rofi, ImageMagick, Python 3 and `notify-send`. Changes are applied immediately and saved to `~/.config/hypr/hyprpaper.conf`; other monitor settings are preserved. The previous config is backed up at `~/.local/state/wallpaper-picker/hyprpaper-before.conf`. If applying to multiple displays fails partway through, the picker attempts to restore their previous wallpapers.
 
 ## Responsive monitor layouts
 
