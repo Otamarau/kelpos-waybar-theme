@@ -8,6 +8,8 @@ from pathlib import Path
 import subprocess
 import time
 
+from hardware_info import cpu_heading, gpu_heading
+
 
 # CPU uses a font glyph centred by Waybar align and the proportional icon font.
 ICONS = {"cpu": "", "ram": "", "gpu": "󰢮", "vram": "󰘚", "swap": "󰁪"}
@@ -63,7 +65,7 @@ def cpu_tooltip(percent, current, previous):
         value = f'{usage:5.1f}%' if usage is not None else '     —'
         cells.append(f'{int(name[3:]):>2}: {value}')
     rows = ['   '.join(cells[i:i + 4]) for i in range(0, len(cells), 4)]
-    return (f'<b>CPU · {percent:.1f}% overall</b>\n\n'
+    return (cpu_heading() + '\n' + f'<b>CPU · {percent:.1f}% overall</b>\n\n'
             '<b>Logical CPUs (threads)</b>\n'
             '<span font_family="monospace" size="small">'
             + '\n'.join(rows) + '</span>')
@@ -91,13 +93,15 @@ def reading(metric, previous):
         device = next(d for d in devices if (d / 'mem_info_vram_total').exists())
         if metric == 'gpu':
             percent = float((device / 'gpu_busy_percent').read_text())
-            return percent, f"GPU: {percent:.1f}%", previous
+            return percent, gpu_heading(device) + f"\nGPU: {percent:.1f}%", previous
         used = int((device / 'mem_info_vram_used').read_text())
         total = int((device / 'mem_info_vram_total').read_text())
     percent = used / total * 100
     tooltip = f"{metric.upper()}: {used / 10**9:.2f} / {total / 10**9:.2f} GB ({percent:.1f}%)"
     if metric == 'ram':
         tooltip += '\n' + ram_speed()
+    elif metric == 'vram':
+        tooltip = gpu_heading(device) + '\n' + tooltip
     return percent, tooltip, previous
 
 

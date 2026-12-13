@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import re
 
+from hardware_info import cpu_heading, gpu_heading
+
 
 def read_temperature(path):
     return float(path.read_text()) / 1000
@@ -78,6 +80,8 @@ def status(component):
     tooltip = [f'{component.upper()}: {value:.1f}°C ({label})']
     tooltip += [f'{name}: {temp:.1f}°C' for name, temp, _, _ in readings]
     markup = cpu_tooltip(primary, readings) if component == 'cpu' else html.escape('\n'.join(tooltip))
+    model = cpu_heading() if component == 'cpu' else gpu_heading(device.parent.parent)
+    markup = model + '\n' + markup
     return {'text': f'{int(value)}°', 'tooltip': markup, 'class': state}
 
 
